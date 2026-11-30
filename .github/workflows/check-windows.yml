@@ -76,6 +76,7 @@ jobs:
         with:
           name: hex-windows-x86_64
           path: target/release/hex.exe
+          retention-days: 3
 
   arm64:
     name: ARM64 (CPU)
@@ -121,3 +122,4 @@ jobs:
         with:
           name: hex-windows-aarch64
           path: target/release/hex.exe
+          retention-days: 3

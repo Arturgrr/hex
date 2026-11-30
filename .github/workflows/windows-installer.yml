@@ -62,6 +62,7 @@ jobs:
           name: published
           path: dist/
           if-no-files-found: error
+          retention-days: 3
 
   installer:
     name: Installer ${{ matrix.arch }}
@@ -107,8 +108,10 @@ jobs:
           name: installer-logs-${{ matrix.label }}
           path: ${{ runner.temp }}/hex-installer-logs
           if-no-files-found: ignore
+          retention-days: 3
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: hex-setup-${{ matrix.label }}
           path: installers/
           if-no-files-found: error
+          retention-days: 3

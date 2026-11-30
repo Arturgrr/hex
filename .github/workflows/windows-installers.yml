@@ -49,7 +49,7 @@ on:
         default: ""
       retention-days:
         type: number
-        default: 0
+        default: 3
     outputs:
       digest:
         value: ${{ jobs.package.outputs.digest }}
@@ -154,3 +154,4 @@ jobs:
           name: windows-installer-logs-${{ matrix.label }}
           path: ${{ runner.temp }}/hex-installer-logs
           if-no-files-found: ignore
+          retention-days: 3

@@ -33,7 +33,7 @@ on:
         default: build
       retention-days:
         type: number
-        default: 0
+        default: 3
     outputs:
       linux-x64-digest:
         value: ${{ jobs.linux-x64.outputs.digest }}

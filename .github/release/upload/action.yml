@@ -10,7 +10,7 @@ inputs:
   retention-days:
     description: Days to keep the artifact (0 keeps the repository default)
     required: false
-    default: "0"
+    default: "3"
 outputs:
   digest:
     description: SHA-256 of the artifact's SHA256SUMS

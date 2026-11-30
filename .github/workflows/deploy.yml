@@ -85,7 +85,7 @@ jobs:
         with:
           name: site-${{ github.ref_name == 'production' && 'production' || 'dev' }}
           path: site/.cloudflare/output
-          retention-days: 7
+          retention-days: 3
 
   deploy:
     needs: build
