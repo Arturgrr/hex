@@ -196,6 +196,7 @@ jobs:
             ${{ runner.temp }}/onboarding
             /tmp/rune-settings-*-actual.png
           if-no-files-found: ignore
+          retention-days: 3
 
   # Hex.app as the release identity (anomaly.hex), ad-hoc signed; sign-macos
   # signs it with the Developer ID.

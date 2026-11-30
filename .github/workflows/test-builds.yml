@@ -44,7 +44,7 @@ jobs:
       version: ${{ needs.resolve.outputs.version }}
       test-build: true
       artifact-prefix: hex-test-${{ needs.resolve.outputs.short }}
-      retention-days: 14
+      retention-days: 3
 
   installers:
     needs: [resolve, desktop]
@@ -55,7 +55,7 @@ jobs:
       pattern: hex-test-${{ needs.resolve.outputs.short }}-windows-*
       digests: hex-test-${{ needs.resolve.outputs.short }}-windows-x86_64=${{ needs.desktop.outputs.windows-x64-digest }} hex-test-${{ needs.resolve.outputs.short }}-windows-aarch64=${{ needs.desktop.outputs.windows-arm64-digest }}
       artifact-name: hex-test-${{ needs.resolve.outputs.short }}-windows-installers
-      retention-days: 14
+      retention-days: 3
 
   macos:
     name: macOS arm64
@@ -103,7 +103,7 @@ jobs:
         with:
           name: hex-test-${{ needs.resolve.outputs.short }}-macos-arm64
           path: dist/${{ env.DMG }}
-          retention-days: 14
+          retention-days: 3
           if-no-files-found: error
 
   summary:

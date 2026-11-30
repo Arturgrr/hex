@@ -63,6 +63,7 @@ jobs:
           name: golden-actual
           path: /tmp/rune-settings-*-actual.png
           if-no-files-found: ignore
+          retention-days: 3
       - name: Exercise X11 grabs on an isolated display
         run: |
           xvfb-run -a --server-args="-screen 0 1280x900x24 -noreset" sh -c '
